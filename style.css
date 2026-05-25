@@ -1,0 +1,208 @@
+/* --- Загальні стилі та скидання агентських стилів --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fcfaf7;
+    color: #333333;
+    line-height: 1.6;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+/* Хедер */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #d7ccc8; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4e342e; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+.nav-link {
+    text-decoration: none;
+    color: #5d4037;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+/* Зміна тексту при наведенні */
+.nav-link:hover {
+    color: #2d1912;
+}
+/* Мейн */
+.main-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+.section-title {
+    position: relative;
+    text-align: center;
+    font-size: 2rem; 
+    margin-bottom: 30px;
+    color: #4e342e;
+}
+/* Контейнер для карток флексбокс */
+.products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+/* --- Картки товарів (Десктопна версія) --- */
+.product-card {
+    background-color: #ffffff;
+    /* flex-grow: 0 (картка не розтягується більше базової ширини, якщо є вільне місце)
+   flex-shrink: 1 (картка може стискатися на менших екранах)
+   flex-basis: calc(50% - 15px) (базова ширина 50% екрана мінус половина відступу gap: 30px, 
+   що дозволяє двом карткам ідеально стати в один ряд з урахуванням проміжку)
+*/
+    flex: 0 1 calc(50% - 15px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    border: 2px dashed #a1887f; 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08); 
+    border-radius: 4px;
+}
+/*Наведення на картку, анімація підйому*/
+.product-card:hover {
+    transform: translateY(-5px);
+}
+.product-img-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-grow: 1;
+    padding: 20px;
+}
+.product-name {
+    font-size: 1.25rem;
+    color: #3e2723;
+    margin-bottom: 10px;
+}
+.product-price {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #8d6e63;
+    margin-bottom: 15px;
+}
+.btn-buy {
+    width: 100%;
+    max-width: 150px;
+    transition: background-color 0.2s ease;
+    margin-top: auto;
+    background-color: #5d4037;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.btn-buy:hover {
+    background-color: #3e2723;
+}
+/* Футер */
+.footer {
+    margin-top: 60px;
+    background-color: #3e2723; 
+    color: #ffffff;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+.footer-info h4 {
+    margin-bottom: 10px;
+    color: #d7ccc8;
+    font-size: 1.1rem;
+}
+.footer-info p {
+    font-size: 0.9rem;
+    color: #bcaaa4;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.slogan {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #ffe0b2;
+    margin-bottom: 10px;
+}
+.copyright {
+    font-size: 0.8rem;
+    color: #8d6e63;
+}
+/* Медіа запит мобільні пристрої */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-list {
+        gap: 20px;
+    }
+    .main-content {
+        width: 90%;
+        margin: 25px auto;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+    /* Мобільна версія 1 картка в ряд, суцільна рамка */
+    .product-card {
+        flex: 0 1 100%;
+        border: 2px solid #5d4037; 
+        box-shadow: none;
+    }
+        .product-img-wrapper {
+        height: 200px;
+    }
+    .footer-container {
+        padding: 30px 5%;
+    }
+}
